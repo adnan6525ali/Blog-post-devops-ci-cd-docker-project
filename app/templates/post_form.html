@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}
+  {% if post %}Edit Post{% else %}Create Post{% endif %} | Blog Post Management
+{% endblock %}
+
+{% block content %}
+  <section class="page-heading">
+    <h1>{% if post %}Edit Blog Post{% else %}Create Blog Post{% endif %}</h1>
+    <p>{% if post %}Update the title or content below.{% else %}Write a new post for your blog.{% endif %}</p>
+  </section>
+
+  <form class="post-form" method="post" action="{{ action_url }}">
+    <label for="title">Title</label>
+    <input
+      id="title"
+      name="title"
+      type="text"
+      maxlength="150"
+      value="{{ post.title if post else '' }}"
+      required
+    >
+
+    <label for="content">Content</label>
+    <textarea id="content" name="content" rows="10" required>{{ post.content if post else '' }}</textarea>
+
+    <div class="form-actions">
+      <button class="button button-primary" type="submit">{{ submit_label }}</button>
+      <a class="button" href="{{ url_for('blog.index') }}">Cancel</a>
+    </div>
+  </form>
+{% endblock %}
